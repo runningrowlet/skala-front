@@ -1,0 +1,405 @@
+/* ============================
+   미션1: 전체 테마 및 텍스트 Styling
+   ============================ */
+
+/* 구글 폰트 (Noto Sans KR) 불러오기 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+/* 전체 글꼴 / 줄간격 / 글자색 / 배경색 */
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.7;
+  color: #333333;
+  background-color: #f4f6fb;
+  margin: 0;
+  padding: 0;
+}
+
+/* 제목 강조 */
+h1 {
+  color: #2c3e88;
+  font-size: 2rem;
+  padding: 12px 16px;
+  border-bottom: 4px solid #6c7ee1;
+  margin-top: 0;
+}
+
+h2 {
+  color: #3a4ba0;
+  font-size: 1.4rem;
+  padding: 8px 12px;
+  border-left: 6px solid #6c7ee1;
+  background-color: #eef1fb;
+  border-radius: 4px;
+}
+
+/* 링크 스타일 */
+a {
+  color: #4a63d6;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ============================
+   미션2: 박스 모델의 이해
+   ============================ */
+
+/* 1) 전체 컨텐츠를 감싸는 컨테이너 (가운데 정렬) */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+/* 2) myTrip.html - 여행지 리뷰 카드 */
+.trip-card {
+  background-color: #f9faff;
+  border: 1px solid #d7ddf5;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.trip-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.trip-card figcaption {
+  margin-top: 8px;
+  font-weight: 500;
+  color: #555555;
+}
+
+/* 3) myClass.html - 깔끔한 테이블 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+th, td {
+  border: 1px solid #d7ddf5;
+  padding: 10px;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+th {
+  background-color: #6c7ee1;
+  color: #ffffff;
+}
+
+tbody tr:nth-child(even) td:first-child,
+tbody tr:nth-child(even) td[colspan="5"] {
+  background-color: #f4f6fb;
+}
+
+/* ============================
+   미션3: 가독성 높은 회원가입 폼
+   ============================ */
+
+fieldset {
+  border: 2px solid #d7ddf5;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+legend {
+  padding: 0 8px;
+  font-weight: 700;
+  color: #2c3e88;
+}
+
+/* 1) 입력창 크기 키우기 */
+input[type="text"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+  font-size: 1rem;
+  padding: 10px 12px;
+  border: 1px solid #c3c9e8;
+  border-radius: 6px;
+  margin-top: 4px;
+  width: 60%;
+  max-width: 320px;
+}
+
+textarea {
+  width: 100%;
+  max-width: 100%;
+  resize: vertical;
+}
+
+/* 3) 버튼 꾸미기 */
+input[type="submit"],
+input[type="reset"] {
+  font-size: 1rem;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+input[type="submit"] {
+  background-color: #2ea043;
+  color: #ffffff;
+}
+
+input[type="submit"]:hover {
+  background-color: #23863a;
+}
+
+input[type="reset"] {
+  background-color: #e0e0e0;
+  color: #777777;
+}
+
+input[type="reset"]:hover {
+  background-color: #cccccc;
+}
+
+/* ============================
+   미션4: Flex와 Grid로 레이아웃 잡기
+   ============================ */
+
+/* 1) index.html - 바로가기 메뉴를 Flexbox로 가로 배치 */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* index.html - main과 aside를 가로 배치 */
+.content-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.content-layout main {
+  flex: 2;
+  min-width: 0;
+}
+
+.content-layout aside {
+  flex: 1;
+  min-width: 0;
+  background-color: #f9faff;
+  border: 1px solid #d7ddf5;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+/* 2) myTrip.html - 여행지 카드를 Grid 3열 바둑판 배치 */
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.trip-grid .trip-card {
+  margin: 0;
+}
+
+/* ============================
+   미션5: 스마트폰에서 보기 (반응형 웹 디자인)
+   ============================ */
+
+@media (max-width: 786px) {
+  /* index.html - 본문/사이드바를 세로 1열로, 바로가기도 1열로 */
+  .content-layout {
+    flex-direction: column;
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+
+  /* myTrip.html - 3열 배열을 1열로 */
+  .trip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================
+   미션6: 생동감을 불어넣는 애니메이션
+   ============================ */
+
+/* 3) index.html - 헤더 타이틀이 부드럽게 페이드인 되며 등장 */
+header h1 {
+  animation: fadeInUp 0.9s ease both;
+}
+
+/* ============================
+   추가기능: 페이지별 인터랙션 효과
+   ============================ */
+
+/* index.html - 바로가기 메뉴 hover 시 왼쪽 강조바 + 배경 전환 */
+nav a {
+  display: inline-block;
+  padding: 4px 10px;
+  border-left: 3px solid transparent;
+  transition: background-color 0.2s, border-left-color 0.2s, padding-left 0.2s;
+}
+
+nav a:hover {
+  background-color: #eef1fb;
+  border-left-color: #6c7ee1;
+  padding-left: 16px;
+  text-decoration: none;
+}
+
+/* myProfile.html - dt(단어)를 알약(pill) 배지 형태로 */
+dt {
+  display: inline-block;
+  background-color: #eef1fb;
+  color: #2c3e88;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 999px;
+  margin-top: 10px;
+}
+
+/* myClass.html - 표 행에 마우스를 올리면 하이라이트 */
+tbody tr:hover td {
+  background-color: #dfe6fb;
+}
+
+/* myHoliday.html - 제목이 살짝 떠오르며 나타나는 페이드인 애니메이션 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  animation: fadeInUp 0.6s ease both;
+}
+
+/* myTrip.html - 여행 카드에 마우스를 올리면 살짝 확대 + 그림자 강조 */
+.trip-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.trip-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* signUp.html - 입력창 포커스 시 강조 테두리 */
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #6c7ee1;
+  box-shadow: 0 0 0 3px rgba(108, 126, 225, 0.25);
+}
+
+/* signUpResult.html - 안내/이동 목록에 체크마크 커스텀 불릿 */
+.check-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 6px;
+}
+
+.check-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #2ea043;
+  font-weight: 700;
+}
+
+/* ============================
+   7. JavaScript 기초 - 미니 게임 천국
+   ============================ */
+
+.game-section button {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  background-color: #2ea043;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.game-section button:hover {
+  background-color: #23863a;
+}
+
+/* ============================
+   8. JavaScript 심화 - 실시간 세계 날씨
+   ============================ */
+
+#city-select {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 4px;
+  border: 1px solid #c3c9e8;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background-color: #ffffff;
+}
+
+#weather-box {
+  margin-top: 12px;
+  background-color: #f4f6fb;
+  border: 1px solid #d7ddf5;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+#weather-box p {
+  margin: 6px 0;
+  font-weight: 700;
+  color: #2c3e88;
+}
+
+#weather-box ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 6px 0;
+}
+
+#weather-box li {
+  margin-bottom: 4px;
+}
